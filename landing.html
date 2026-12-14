@@ -91,12 +91,22 @@
     93% { transform: scale(.98, 1.02); }
   }
 
+  /* Reindeer gallop: back and front legs stretch apart, then gather, as the body bounds */
+  .leg   { animation: .6s ease-in-out var(--step, 0s) infinite; }
+  .back  { animation-name: kick; }
+  .front { animation-name: reach; }
+  .far   { animation-delay: calc(var(--step, 0s) - .08s); }
+  .gallop { animation: bound .6s ease-in-out var(--step, 0s) infinite; }
+  @keyframes kick  { 0%, 100% { transform: rotate(28deg); }  50% { transform: rotate(-45deg); } }
+  @keyframes reach { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(55deg); } }
+  @keyframes bound { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(3px); } }
+
   .light { animation: twinkle 1.8s ease-in-out infinite; }
   .light:nth-of-type(3n) { animation-delay: -.6s; }
   .light:nth-of-type(3n+1) { animation-delay: -1.2s; }
   @keyframes twinkle { 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) {
-    .light, .flight, .flight svg, .sway, .wave, .head, .hat, .eyes, .scarf, .gift, h1 { animation: none; }
+    .light, .flight, .flight svg, .sway, .wave, .head, .hat, .eyes, .scarf, .gift, h1, .leg, .gallop { animation: none; }
     .flight { left: 50%; translate: -50% 0; }
   }
 </style>
@@ -122,7 +132,12 @@
     <svg viewBox="0 0 480 120">
       <defs>
         <g id="deer">
-          <path fill="none" stroke="#a8714a" stroke-width="6" stroke-linecap="round" d="M12 66-6 80l-10-2M22 68l-6 20M52 68l14 16 12-2M60 64l22 8"/>
+          <g fill="none" stroke="#a8714a" stroke-width="6" stroke-linecap="round">
+          <path class="leg back" style="transform-origin: 12px 66px" d="M12 66-6 80l-10-2"/>
+          <path class="leg back far" style="transform-origin: 22px 68px" d="M22 68l-6 20"/>
+          <path class="leg front" style="transform-origin: 52px 68px" d="M52 68l14 16 12-2"/>
+          <path class="leg front far" style="transform-origin: 60px 64px" d="M60 64l22 8"/>
+          </g>
           <ellipse cx="36" cy="60" rx="30" ry="14" fill="#a8714a"/>
           <path stroke="#a8714a" stroke-width="13" stroke-linecap="round" d="M56 56 70 36"/>
           <ellipse cx="76" cy="33" rx="14" ry="10" fill="#a8714a"/>
@@ -136,10 +151,16 @@
       <!-- reins -->
       <path fill="none" stroke="#ffd166" stroke-width="2" d="M98 62q70 24 132-2t140 -6"/>
 
-      <use href="#deer" x="200" y="8"/>
-      <use href="#deer" x="295" y="0"/>
-      <use href="#deer" x="385" y="-6"/>
-      <circle class="light" cx="475" cy="29" r="5" fill="#ff4d4d"/>
+      <g class="gallop" style="--step: 0s">
+        <use href="#deer" x="200" y="8"/>
+      </g>
+      <g class="gallop" style="--step: -.2s">
+        <use href="#deer" x="295" y="0"/>
+      </g>
+      <g class="gallop" style="--step: -.4s">
+        <use href="#deer" x="385" y="-6"/>
+        <circle class="light" cx="475" cy="29" r="5" fill="#ff4d4d"/>
+      </g>
 
       <!-- sack of presents -->
       <path fill="#8a5a35" d="M34 72q-22-30 4-42l-6-10 14 5 10-8-1 13q24 14 8 42Z"/>
