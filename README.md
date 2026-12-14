@@ -41,3 +41,7 @@ For a full-page overlay on a real site, `accumulate: false` keeps the pile from 
 
 `start()`, `stop()`, `setWind(n)`, `grow(x, y)`, `shake()`, `destroy()`.
 `followPointer` overrides `setWind` on pointer movement; turn it off to control wind yourself.
+
+## Author
+
+Rakesh Gangani

@@ -1,4 +1,4 @@
-/*! Snowfall.js v1.0.0 - canvas snowfall with procedural six-fold crystals. No dependencies. */
+/*! Snowfall.js v1.0.0 - canvas snowfall with procedural six-fold crystals. No dependencies. @author Rakesh Gangani */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Snowfall = factory();
