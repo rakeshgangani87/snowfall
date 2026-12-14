@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowfall.js demo</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #0d1733; color: #eaf4ff; font-family: Georgia, serif; text-align: center; }
+  #card { width: min(500px, 90vw); height: 300px; margin: 2rem auto; background: #172a52; border-radius: 12px; overflow: hidden; }
+</style>
+<h1>Snowfall.js</h1>
+<button id="toggle">Pause page snow</button>
+<div id="card"></div>
+<script src="snowfall.js"></script>
+<script>
+  const page = new Snowfall(document.body, { accumulate: false, density: 0.4 });
+  const card = new Snowfall('#card', { clickToGrow: true, shakeKey: 'Space' });
+  card.grow();
+  const btn = document.getElementById('toggle');
+  btn.onclick = () => {
+    page.running ? page.stop() : page.start();
+    btn.textContent = page.running ? 'Pause page snow' : 'Resume page snow';
+  };
+</script>
