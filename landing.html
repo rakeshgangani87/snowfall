@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2312224a%22/%3E%3Cpath%20fill%3D%22%236b4530%22%20d%3D%22M28%2048h8v9h-8z%22/%3E%3Cpath%20fill%3D%22%232f9e6c%22%20d%3D%22M32%2012%2044%2028h-5l10%2012h-6l10%2011H11l10-11h-6l10-12h-5z%22/%3E%3Cpath%20fill%3D%22%23ffd166%22%20d%3D%22m32%203%203%206%206%201-4.500%204.500%201%206.500-5.500-3-5.500%203%201-6.500L23%2010l6-1z%22/%3E%3Cg%20fill%3D%22%23ff5d5d%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2228%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2244%22%20r%3D%223%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2243%22%20r%3D%223%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #081230; color: #f4f8ff; font: 17px/1.6 system-ui, sans-serif; }
+  .hero {
+    height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: radial-gradient(circle at 50% 75%, #34549a, transparent 60%), linear-gradient(#060c24, #1a2c60);
+  }
+  .copy { text-align: center; padding: clamp(135px, 17vh, 175px) 20px 0; }
+  /* Gold script heading with a light sweep across it */
+  h1 {
+    margin: 0; font: 400 clamp(56px, min(11vw, 15vh), 132px)/1.15 "Great Vibes", cursive;
+    /* padding keeps the script's swashes inside the gradient */
+    padding: .2em .15em .05em; margin-top: -.2em;
+    background: linear-gradient(100deg, #f3c66b 20%, #ffe9ad 38%, #fffdf2 50%, #ffe9ad 62%, #f3c66b 80%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 2px rgba(3, 8, 28, .6)) drop-shadow(0 0 22px rgba(255, 200, 100, .45));
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -66.7% 0; } }
+  p { margin: 4px auto 0; max-width: 480px; color: #dbe6ff;
+      font: italic 500 clamp(20px, 2.4vw, 25px)/1.4 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: .02em; text-shadow: 0 2px 8px #060c24; }
+
+  .copy p.dear, .copy p.sign { font: 400 clamp(28px, 4vh, 40px)/1.3 "Great Vibes", cursive; color: #ffe9ad; }
+  .copy p.year { margin-top: 0; font-style: normal; font-size: clamp(15px, 2.4vh, 19px);
+                 letter-spacing: .28em; text-transform: uppercase; color: #fff; }
+  .copy p.wish { margin-top: 10px; max-width: 540px; font-size: clamp(18px, 2.7vh, 23px); }
+  .copy p.sign { margin-top: 8px; }
+
+  .sign a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .sign a:hover, .sign a:focus-visible { color: #fff; }
+
+  .copy p.year { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 16px;
+                 max-width: none; }
+  .big-year {
+    color: #ffe08a; font: 700 clamp(42px, 7vh, 64px)/1.1 "Cormorant Garamond", Georgia, serif;
+    font-variant-numeric: lining-nums; letter-spacing: .06em;
+    text-shadow: 0 0 14px rgba(255, 190, 60, .75);
+  }
+
+  .garland { position: absolute; top: 0; left: 0; width: 100%; height: 90px; }
+  .scene { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1200px; margin: 0 auto 7vh; }
+  .breeze { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tossed { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .spark { position: absolute; width: 7px; height: 7px; margin: -3px; border-radius: 50%; pointer-events: none;
+           background: #fff3b0; box-shadow: 0 0 10px 3px #ffc83d; }
+  .snowbank { position: absolute; left: 0; bottom: 0; width: 100%; height: max(130px, 21vh); }
+  .glint { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
+           box-shadow: 0 0 6px 2px rgba(150, 195, 255, .9); }
+
+  /* Santa flies left to right, bobbing as he goes */
+  .flight { position: absolute; top: 62px; left: 0; width: clamp(260px, 38vw, 480px); pointer-events: none;
+            animation: fly 16s linear infinite; }
+  .flight svg { display: block; width: 100%; overflow: visible; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes fly { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+  @keyframes bob { 50% { translate: 0 14px; rotate: -2deg; } }
+
+  /* Snowman: sways, waves, tilts his head, blinks and tips his hat */
+  .sway  { transform-origin: 0 390px; animation: sway 4s ease-in-out infinite; }
+  .wave  { transform-origin: 30px 268px; animation: wave 4s ease-in-out infinite; }
+  .head  { transform-origin: 0 232px; animation: nod 4s ease-in-out infinite; }
+  .hat   { transform-origin: 20px 184px; animation: tip 8s ease-in-out infinite; }
+  .eyes  { transform-origin: 0 202px; animation: blink 3.5s infinite; }
+  .scarf { transform-origin: 6px 238px; animation: flap 1.6s ease-in-out infinite; }
+  @keyframes sway  { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes wave  { 0%, 45%, 100% { transform: rotate(0); } 55%, 75% { transform: rotate(-35deg); } 65%, 85% { transform: rotate(5deg); } }
+  @keyframes nod   { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes tip   { 0%, 70%, 90%, 100% { transform: none; } 78%, 82% { transform: translateY(-16px) rotate(14deg); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes flap  { 50% { transform: rotate(-12deg); } }
+
+  /* Presents take turns hopping */
+  .gift     { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 3s ease-in-out infinite; }
+  @keyframes hop {
+    0%, 55%, 100% { transform: none; }
+    62% { transform: scale(1.12, .85); }
+    72% { transform: translateY(-22px) rotate(-6deg) scale(.94, 1.08); }
+    80% { transform: translateY(-8px) rotate(5deg); }
+    86% { transform: scale(1.08, .9); }
+    93% { transform: scale(.98, 1.02); }
+  }
+
+  .light { animation: twinkle 1.8s ease-in-out infinite; }
+  .light:nth-of-type(3n) { animation-delay: -.6s; }
+  .light:nth-of-type(3n+1) { animation-delay: -1.2s; }
+  @keyframes twinkle { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .light, .flight, .flight svg, .sway, .wave, .head, .hat, .eyes, .scarf, .gift, h1 { animation: none; }
+    .flight { left: 50%; translate: -50% 0; }
+  }
+</style>
+</head>
+<body>
+
+<main class="hero" id="hero">
+  <!-- string of lights -->
+  <svg class="garland" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path fill="none" stroke="#1f5b45" stroke-width="4" d="M0 12q100 56 200 0t200 0 200 0 200 0 200 0 200 0"/>
+    <g>
+      <circle class="light" cx="50" cy="36" r="8" fill="#ff5d5d"/><circle class="light" cx="100" cy="45" r="8" fill="#ffd166"/><circle class="light" cx="150" cy="36" r="8" fill="#5ee0a0"/>
+      <circle class="light" cx="250" cy="36" r="8" fill="#6fc3ff"/><circle class="light" cx="300" cy="45" r="8" fill="#ff5d5d"/><circle class="light" cx="350" cy="36" r="8" fill="#ffd166"/>
+      <circle class="light" cx="450" cy="36" r="8" fill="#5ee0a0"/><circle class="light" cx="500" cy="45" r="8" fill="#6fc3ff"/><circle class="light" cx="550" cy="36" r="8" fill="#ff5d5d"/>
+      <circle class="light" cx="650" cy="36" r="8" fill="#ffd166"/><circle class="light" cx="700" cy="45" r="8" fill="#5ee0a0"/><circle class="light" cx="750" cy="36" r="8" fill="#6fc3ff"/>
+      <circle class="light" cx="850" cy="36" r="8" fill="#ff5d5d"/><circle class="light" cx="900" cy="45" r="8" fill="#ffd166"/><circle class="light" cx="950" cy="36" r="8" fill="#5ee0a0"/>
+      <circle class="light" cx="1050" cy="36" r="8" fill="#6fc3ff"/><circle class="light" cx="1100" cy="45" r="8" fill="#ff5d5d"/><circle class="light" cx="1150" cy="36" r="8" fill="#ffd166"/>
+    </g>
+  </svg>
+
+  <!-- Santa, sleigh and reindeer -->
+  <div class="flight" aria-hidden="true">
+    <svg viewBox="0 0 480 120">
+      <defs>
+        <g id="deer">
+          <path fill="none" stroke="#a8714a" stroke-width="6" stroke-linecap="round" d="M12 66-6 80l-10-2M22 68l-6 20M52 68l14 16 12-2M60 64l22 8"/>
+          <ellipse cx="36" cy="60" rx="30" ry="14" fill="#a8714a"/>
+          <path stroke="#a8714a" stroke-width="13" stroke-linecap="round" d="M56 56 70 36"/>
+          <ellipse cx="76" cy="33" rx="14" ry="10" fill="#a8714a"/>
+          <path fill="none" stroke="#e0bd8c" stroke-width="3" stroke-linecap="round" d="M70 25 62 6m4 10-10-4M76 24l4-20m-3 11 10-7"/>
+          <path fill="#a8714a" d="m8 54-10-8 14 2Z"/>
+          <circle cx="79" cy="30" r="2" fill="#1c2238"/>
+          <path stroke="#d63a45" stroke-width="5" d="m56 45 14 9"/>
+        </g>
+      </defs>
+
+      <!-- reins -->
+      <path fill="none" stroke="#ffd166" stroke-width="2" d="M98 62q70 24 132-2t140 -6"/>
+
+      <use href="#deer" x="200" y="8"/>
+      <use href="#deer" x="295" y="0"/>
+      <use href="#deer" x="385" y="-6"/>
+      <circle class="light" cx="475" cy="29" r="5" fill="#ff4d4d"/>
+
+      <!-- sack of presents -->
+      <path fill="#8a5a35" d="M34 72q-22-30 4-42l-6-10 14 5 10-8-1 13q24 14 8 42Z"/>
+      <!-- Santa -->
+      <path fill="#d63a45" d="M66 78q-2-36 18-36t20 36Z"/>
+      <circle cx="85" cy="34" r="12" fill="#f6c7a4"/>
+      <path fill="#fff" d="M73 36q2 26 18 22 10-6 7-22-12 10-25 0Z"/>
+      <path fill="#d63a45" d="M73 28q8-26 36-12l-12 3 1 9Z"/>
+      <path stroke="#fff" stroke-width="6" stroke-linecap="round" d="M73 27h25"/>
+      <circle cx="110" cy="17" r="5" fill="#fff"/>
+      <circle cx="90" cy="32" r="1.8" fill="#1c2238"/>
+      <path stroke="#d63a45" stroke-width="9" stroke-linecap="round" d="m88 56 14 8"/>
+      <circle cx="104" cy="65" r="5" fill="#fff"/>
+      <!-- sleigh -->
+      <path fill="#b8222f" stroke="#ffd166" stroke-width="3" d="M16 54q2 18 28 16h46q18-2 24-20 14 38-18 46H42Q14 92 16 54Z"/>
+      <path fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" d="M44 96v12m48-12v12M18 108h100q20-2 14-18"/>
+    </svg>
+  </div>
+
+  <div class="copy">
+    <p class="dear">Dear <span id="to">Friend</span>,</p>
+    <h1>Merry Christmas</h1>
+    <p class="year"><span>&amp; a Happy New Year</span> <span class="big-year">2027</span></p>
+    <p class="wish">Wishing you joy this season and all the year ahead.</p>
+    <p class="sign">From: <a href="https://rakeshgangani87.github.io/" target="_blank" rel="noopener" id="from">Rakesh Gangani</a></p>
+  </div>
+
+  <!-- layered snow drifts -->
+  <svg class="snowbank" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fa9d6"/><stop offset="1" stop-color="#5f7ab0"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dbe8fc"/><stop offset="1" stop-color="#9db5de"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#e3edfd"/><stop offset="1" stop-color="#b4c8ea"/></linearGradient>
+      <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <path fill="url(#far)" d="M0 52C130 12 250 18 380 46S610 62 760 30s300-26 420 8 190 18 260-4v166H0Z"/>
+    <path fill="url(#mid)" d="M0 76c110-6 200 24 340 12S560 40 740 54s250 46 410 28 200-40 290-28v146H0Z"/>
+    <path fill="url(#near)" d="M0 122c150-40 290-30 440-8s250 6 390-14 270-8 370 18 170 6 240-10v92H0Z"/>
+    <!-- wind-carved shadows -->
+    <g fill="none" stroke="#8ea8d8" stroke-linecap="round" filter="url(#soft)" opacity=".55">
+      <path stroke-width="12" d="M60 158q150-30 330-4M520 150q130 14 280-16M960 140q140-6 260 28M250 190q190-24 380 2M880 188q180-26 400 2"/>
+    </g>
+  </svg>
+
+  <svg class="scene" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax meet" role="img"
+       aria-label="A decorated Christmas tree with presents, a snowman, candy canes and a stocking">
+    <g fill="#5c78ad" opacity=".35">
+      <ellipse cx="158" cy="388" rx="78" ry="11"/><ellipse cx="455" cy="388" rx="170" ry="14"/>
+      <ellipse cx="242" cy="395" rx="26" ry="6"/><ellipse cx="672" cy="386" rx="30" ry="7"/><ellipse cx="780" cy="391" rx="30" ry="7"/>
+    </g>
+
+    <!-- Christmas tree -->
+    <path fill="#6b4530" d="M432 340h36v45h-36z"/>
+    <path fill="#1f6b4a" d="M450 60 530 160h-30l65 85h-35l75 100H295l75-100h-35l65-85h-30Z"/>
+    <path fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" d="M405 150q45 25 92-4M372 235q75 40 155-6M335 322q110 48 228-8"/>
+    <g>
+      <circle class="light" cx="448" cy="118" r="9" fill="#ff5d5d"/><circle class="light" cx="420" cy="158" r="9" fill="#6fc3ff"/><circle class="light" cx="478" cy="156" r="9" fill="#ffd166"/>
+      <circle class="light" cx="450" cy="202" r="10" fill="#ff5d5d"/><circle class="light" cx="395" cy="246" r="10" fill="#ffd166"/><circle class="light" cx="498" cy="238" r="10" fill="#6fc3ff"/>
+      <circle class="light" cx="445" cy="272" r="10" fill="#fff"/><circle class="light" cx="362" cy="332" r="11" fill="#ff5d5d"/><circle class="light" cx="440" cy="347" r="11" fill="#6fc3ff"/>
+      <circle class="light" cx="525" cy="325" r="11" fill="#ffd166"/>
+    </g>
+    <path class="light" fill="#ffd166" d="m450 22 11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3Z"/>
+
+    <!-- presents -->
+    <g transform="translate(285 322)">
+      <g class="gift" style="animation-delay: 0s">
+      <path fill="#d63a45" d="M0 12h72v52H0z"/><path fill="#ffd166" d="M30 12h12v52H30z"/>
+      <path fill="none" stroke="#ffd166" stroke-width="6" d="M36 11C10-10 12 14 36 11c24 3 26-21 0 0"/>
+      </g>
+    </g>
+    <g transform="translate(535 335)">
+      <g class="gift" style="animation-delay: -1s">
+      <path fill="#2f6fd0" d="M0 12h86v40H0z"/><path fill="#fff" d="M37 12h12v40H37z"/>
+      <path fill="none" stroke="#fff" stroke-width="6" d="M43 11C17-10 19 14 43 11c24 3 26-21 0 0"/>
+      </g>
+    </g>
+    <g transform="translate(350 350)">
+      <g class="gift" style="animation-delay: -2s">
+      <path fill="#2f9e6c" d="M0 8h48v34H0z"/><path fill="#ff8a8a" d="M20 8h9v34h-9z"/>
+      </g>
+    </g>
+
+    <!-- snowman -->
+    <g transform="translate(150 0)">
+      <g class="sway">
+        <path fill="none" stroke="#6b4530" stroke-width="6" stroke-linecap="round" d="M-30 268-78 232m16 12-4-22"/>
+        <path class="wave" fill="none" stroke="#6b4530" stroke-width="6" stroke-linecap="round" d="M30 268l50-30m-17 10 20 6"/>
+        <g fill="#fff" stroke="#c3d4ee" stroke-width="3"><circle cy="335" r="55"/><circle cy="262" r="38"/></g>
+        <g class="head">
+          <circle cy="207" r="28" fill="#fff" stroke="#c3d4ee" stroke-width="3"/>
+          <g class="hat">
+            <path fill="#1c2238" d="M-32 182h64v8h-64zM-20 146h40v38h-40z"/><path fill="#d63a45" d="M-20 172h40v10h-40z"/>
+          </g>
+          <g class="eyes" fill="#1c2238"><circle cx="-9" cy="202" r="3.5"/><circle cx="9" cy="202" r="3.5"/></g>
+          <path fill="#ff8c32" d="m0 208 28 5-28 6Z"/>
+        </g>
+        <path fill="#d63a45" d="M-28 227q28 14 56 0l3 13q-31 15-62 0Z"/>
+        <path class="scarf" fill="#d63a45" d="M10 238l18 42-15 6-14-44Z"/>
+        <g fill="#1c2238"><circle cy="256" r="4"/><circle cy="272" r="4"/><circle cy="315" r="4"/></g>
+      </g>
+    </g>
+
+    <!-- candy canes -->
+    <g fill="none" stroke-linecap="round" stroke-width="14">
+      <path stroke="#fff" d="M665 385V285a26 26 0 0 1 52 0v8"/>
+      <path stroke="#d63a45" stroke-dasharray="6 20" d="M665 385V285a26 26 0 0 1 52 0v8"/>
+      <path stroke="#fff" d="M250 395v-60a17 17 0 0 0-34 0v5"/>
+      <path stroke="#d63a45" stroke-dasharray="4 20" d="M250 395v-60a17 17 0 0 0-34 0v5"/>
+    </g>
+
+    <!-- stocking flying from a pole, angled by the wind (see script) -->
+    <path fill="#6b4530" d="M770 222h10v170h-10z"/>
+    <g id="stocking">
+      <g transform="translate(29 0)">
+        <path fill="#d63a45" d="M728 240h36v62q0 34-34 36-26 2-26-18t24-22Z"/>
+        <path fill="#fff" d="M724 228h44v22h-44z"/>
+        <circle class="light" cx="746" cy="275" r="7" fill="#ffd166"/>
+      </g>
+    </g>
+    <circle cx="775" cy="224" r="7" fill="#ffd166"/>
+    <g fill="#f3f8ff">
+      <path d="M82 392q20-18 48-11 25-9 48 0 30-6 48 11-70 9-144 0Z"/>
+      <path d="M216 398q14-13 33-8 18-3 28 8-30 6-61 0Z"/>
+      <path d="M270 390q24-18 52-8t44 1q26-10 48 2 20-12 48-3 34-7 52 8-120 14-244 0Z"/>
+      <path d="M520 390q22-12 46-5 30-10 66 4-52 10-112 1Z"/>
+      <path d="M642 389q14-13 32-8 20-2 30 9-30 6-62-1Z"/>
+      <path d="M748 395q14-15 32-10 20-1 34 11-32 7-66-1Z"/>
+    </g>
+  </svg>
+</main>
+
+<script src="snowfall.js"></script>
+<script>
+  // Personalise with the link: landing.html?to=Priya  (and optionally &from=Name)
+  const names = new URLSearchParams(location.search);
+  const to = names.get('to'), from = names.get('from');
+  if (to) document.getElementById('to').textContent = to;
+  if (from) document.getElementById('from').textContent = from;
+
+  const snow = new Snowfall('#hero', { clickToGrow: true, maxPile: 0.05, density: 0.8,
+    pileColors: ['#f6faff', '#b4c8ea'] });
+
+  // Ice crystals glinting on the drifts
+  for (let i = 0; i < 45; i++) {
+    const glint = document.createElement('span');
+    glint.className = 'glint light';
+    glint.style.cssText = `left:${Math.random() * 100}%; bottom:${Math.random() * 10}vh;` +
+      `animation-delay:${-Math.random() * 2}s; scale:${0.4 + Math.random() * 0.7}`;
+    document.getElementById('hero').appendChild(glint);
+  }
+
+  // Breeze streaks and the stocking both follow the same wind as the snow
+  const stocking = document.getElementById('stocking');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hero = document.getElementById('hero');
+    const air = document.createElement('canvas');
+    air.className = 'breeze';
+    air.setAttribute('aria-hidden', 'true');
+    hero.appendChild(air);
+    const ctx = air.getContext('2d');
+
+    const gusts = Array.from({ length: 16 }, (_, i) => ({
+      x: Math.random(),                       // position as a fraction of the width
+      y: 0.08 + Math.random() * 0.84,
+      len: 90 + Math.random() * 170,
+      speed: 0.6 + Math.random() * 0.8,
+      phase: Math.random() * 7,
+      curl: i % 4 === 0,                      // some gusts end in a little swirl
+    }));
+
+    function drawBreeze(t, dt, wind) {
+      const W = air.clientWidth, H = air.clientHeight;
+      if (air.width !== W || air.height !== H) { air.width = W; air.height = H; }
+      ctx.clearRect(0, 0, W, H);
+      const dir = Math.sign(wind) || 1;
+      const strength = Math.min(1.5, Math.abs(wind));
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+
+      for (const g of gusts) {
+        g.x += wind * g.speed * 7 * dt / W;
+        const margin = g.len / W + 0.05;
+        if (g.x > 1 + margin) { g.x = -margin; g.y = 0.08 + Math.random() * 0.84; }
+        if (g.x < -margin) { g.x = 1 + margin; g.y = 0.08 + Math.random() * 0.84; }
+
+        const head = g.x * W, tail = head - dir * g.len, y = g.y * H;
+        const wave = u => y + Math.sin(u * 5 + g.phase + t / 500) * 9;
+        const fade = ctx.createLinearGradient(tail, 0, head, 0);
+        fade.addColorStop(0, 'rgba(200, 225, 255, 0)');
+        fade.addColorStop(1, `rgba(220, 238, 255, ${Math.min(0.55, strength * 0.45)})`);
+        ctx.strokeStyle = fade;
+        ctx.beginPath();
+        for (let u = 0; u <= 1.001; u += 0.05) ctx.lineTo(tail + (head - tail) * u, wave(u));
+        if (g.curl) {
+          const start = Math.PI / 2, sweep = Math.PI * 1.5;
+          ctx.arc(head, wave(1) - 11, 11, start, start - dir * sweep, dir > 0);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // Santa tosses presents to the tree, where they stack up
+    const flight = document.querySelector('.flight');
+    const scene = document.querySelector('.scene');
+    const place = (x, y, extra = '') => `translate(${x}px, ${y}px) ${extra}`;
+
+    function sparkle(x, y) {
+      for (let i = 0; i < 14; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        hero.appendChild(spark);
+        const a = i / 14 * Math.PI * 2, d = 35 + Math.random() * 35;
+        spark.animate(
+          [{ transform: place(x, y), opacity: 1 },
+           { transform: place(x + Math.cos(a) * d, y + Math.sin(a) * d, 'scale(.2)'), opacity: 0 }],
+          { duration: 800, easing: 'ease-out', fill: 'both' }).onfinish = () => spark.remove();
+      }
+    }
+
+    const PER_PASS = 4, LIMIT = 20, SCALE = 1.25;
+    const ROWS = [6, 5, 4, 3, 2];             // pyramid, bottom row first: 20 presents
+    // [x, y] of every place in the stack, in the scene's drawing units
+    const slots = ROWS.flatMap((n, row) =>
+      Array.from({ length: n }, (_, i) => [450 + (i - (n - 1) / 2) * 40, 370 - row * 31]));
+    const COLORS = [['#d63a45', '#ffd166'], ['#2f6fd0', '#fff'], ['#2f9e6c', '#ff8a8a'], ['#8a4fc7', '#ffd166']];
+
+    let stack = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    scene.appendChild(stack);
+    let thrown = 0;
+
+    // a present 30 units wide, centred on 0,0
+    function present([box, ribbon]) {
+      return `<path fill="${box}" d="M-15-10h30v24h-30z"/><path fill="${ribbon}" d="M-3-10h6v24h-6z"/>` +
+        `<path fill="none" stroke="${ribbon}" stroke-width="3" d="M0-11C-12-23-11-8 0-11c11 3 12-12 0 0"/>`;
+    }
+
+    // screen position (relative to the hero) of a point in the drawing
+    function onScreen(x, y) {
+      const point = new DOMPoint(x, y).matrixTransform(scene.getScreenCTM());
+      const box = hero.getBoundingClientRect();
+      return [point.x - box.left, point.y - box.top];
+    }
+
+    function throwGift() {
+      if (thrown === LIMIT) {                 // stack is full: clear it and start again
+        const old = stack;
+        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' })
+          .onfinish = () => old.remove();
+        stack = scene.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'g'));
+        thrown = 0;
+      }
+      const [sx, sy] = slots[thrown];
+      const colors = COLORS[thrown % COLORS.length];
+      const tilt = Math.random() * 12 - 6;
+      const target = stack;
+      thrown++;
+
+      const box = hero.getBoundingClientRect();
+      const sleigh = flight.getBoundingClientRect();
+      const x0 = sleigh.left - box.left + sleigh.width * 0.18;
+      const y0 = sleigh.top - box.top + sleigh.height * 0.5;
+      const [x1, y1] = onScreen(sx, sy);
+      const size = 40 * SCALE * scene.getScreenCTM().a;   // same size in the air as on the stack
+
+      const gift = document.createElement('div');
+      gift.className = 'tossed';
+      gift.style.cssText = `width:${size}px; height:${size}px; margin:${-size / 2}px`;
+      gift.innerHTML = `<svg viewBox="-20 -20 40 40">${present(colors)}</svg>`;
+      hero.appendChild(gift);
+
+      // arc: steady across, a small lift, then gravity takes over
+      const frames = Array.from({ length: 25 }, (_, i) => {
+        const u = i / 24;
+        return { transform: place(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u * u - 90 * u * (1 - u),
+                                  `rotate(${(720 + tilt) * u}deg)`) };
+      });
+      gift.animate(frames, { duration: 1800, fill: 'forwards' }).onfinish = () => {
+        gift.remove();
+        // from here it lives inside the drawing, so it stays put when the window resizes
+        target.insertAdjacentHTML('beforeend',
+          `<g transform="translate(${sx} ${sy}) rotate(${tilt}) scale(${SCALE})">${present(colors)}</g>`);
+        sparkle(x1, y1);
+      };
+    }
+
+    let santaWas = Infinity;
+    function watchSanta() {
+      const box = hero.getBoundingClientRect();
+      const sleigh = flight.getBoundingClientRect();
+      const santaX = sleigh.left - box.left + sleigh.width * 0.18;
+      const releaseAt = onScreen(450, 372)[0] - box.width * 0.2;
+      if (santaWas < releaseAt && santaX >= releaseAt) {
+        for (let i = 0; i < PER_PASS; i++) setTimeout(throwGift, i * 350);
+      }
+      santaWas = santaX;
+    }
+
+    let last;
+    requestAnimationFrame(function blow(t) {
+      watchSanta();
+      const dt = last === undefined ? 1 : Math.min(3, (t - last) / (1000 / 60));
+      last = t;
+      drawBreeze(t, dt, snow.wind);
+
+      const strength = Math.min(1.5, Math.abs(snow.wind));
+      const flutter = (Math.sin(t / 110) * 5 + Math.sin(t / 370) * 4) * strength;
+      // negative rotation swings the hanging end to the right
+      const angle = -Math.sign(snow.wind) * strength * 55 + flutter;
+      stocking.setAttribute('transform', `rotate(${angle} 775 228)`);
+      requestAnimationFrame(blow);
+    });
+  }
+</script>
+</body>
+</html>
